@@ -1,6 +1,8 @@
 # Portfolio website (S3 + CloudFront + Route 53)
 
-A one-page site that links to all my projects, hosted the way most static sites on AWS are hosted: a private S3 bucket, CloudFront in front of it for HTTPS and edge caching, and a Route 53 record for the domain.
+A one-page site that links to all my projects: **https://d1atll105ofo4c.cloudfront.net**
+
+It's hosted the way most static sites on AWS are: a private S3 bucket with CloudFront in front of it for HTTPS and edge caching. It runs on the free CloudFront address for now, and the Route 53 and ACM steps for a custom domain are below.
 
 This is the simpler sibling of my [Cloud Resume Challenge](https://github.com/ammtee/cloud-resume-challenge). No backend, no database, just the hosting part done properly.
 
@@ -20,7 +22,15 @@ www.<my-domain>  ──Route 53 alias──>  CloudFront  ──OAC──>  S3 b
 | Route 53 alias record | Alias records to CloudFront are free and work at the root of the domain, where a CNAME can't. |
 | Custom error page | `404.html`, so a wrong link doesn't show an S3 XML error. |
 
-## Build steps
+## Quick build (no custom domain)
+
+```bash
+BUCKET=portfolio-<something-unique> bash scripts/create-site.sh
+```
+
+That creates the private bucket, the Origin Access Control and the distribution, applies the bucket policy and uploads the site. This is how the live version was built.
+
+## Build steps with a custom domain
 
 1. Create the bucket and leave "Block all public access" on.
 2. Request the certificate in ACM (us-east-1) for `<domain>` and `www.<domain>`, validate with DNS in Route 53.
@@ -34,8 +44,8 @@ www.<my-domain>  ──Route 53 alias──>  CloudFront  ──OAC──>  S3 b
 ## Status
 
 - [x] Site and scripts written
-- [ ] Bucket, certificate and CloudFront created
-- [ ] Domain live
+- [x] Bucket (private), Origin Access Control and CloudFront created, live on HTTPS (29 Dec 2026)
+- [ ] Custom domain in Route 53
 
 ## Checks once it's live
 
